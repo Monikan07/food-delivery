@@ -1,0 +1,42 @@
+# Node dependencies
+node_modules/
+
+# Build outputs
+frontend/dist/
+frontend/build/
+backend/dist/
+backend/build/
+
+delivery/dist/
+delivery/build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Environment / secrets
+.env
+.env.*
+backend/.env
+frontend/.env
+delivery/.env
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local data
+coverage/
+.tmp/
+.cache/
+
+# Misc
+*.local
