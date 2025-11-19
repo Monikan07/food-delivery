@@ -212,5 +212,12 @@ export const reviewAPI = {
   },
 };
 
-export default { menuAPI, authAPI, orderAPI, reviewAPI };
+// Dashboard API functions
+export const dashboardAPI = {
+  getStats: async () => {
+    return apiRequest('/dashboard/stats');
+  },
+};
+
+export default { menuAPI, authAPI, orderAPI, reviewAPI, dashboardAPI };
 

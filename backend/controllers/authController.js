@@ -1,21 +1,18 @@
-const User = require('../models/User'); // Ensure this path is correct
+const User = require('../models/User'); 
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 
 require('dotenv').config();
 
-// Helper function to generate JWT
 const generateToken = (payload) => {
     return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '1h' });
 };
 
-// Helper to generate a 6-digit OTP
 const generateOtp = () => {
     return Math.floor(100000 + Math.random() * 900000).toString();
 };
 
-// Nodemailer transporter (uses SMTP_* env vars)
 const transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT) || 587,
@@ -26,7 +23,6 @@ const transporter = nodemailer.createTransport({
     },
 });
 
-// Send OTP email
 const sendOtpEmail = async (toEmail, otp) => {
     const from = process.env.FROM_EMAIL || process.env.SMTP_USER;
     const mailOptions = {
@@ -39,11 +35,7 @@ const sendOtpEmail = async (toEmail, otp) => {
 };
 
 
-// ===================================
-// 1. REGISTRATION FUNCTIONS
-// ===================================
 
-// Register Customer (existing, without OTP)
 exports.registerCustomer = async (req, res) => {
     const { name, email, password } = req.body;
     try {
@@ -70,7 +62,6 @@ exports.registerCustomer = async (req, res) => {
     }
 };
 
-// Register Customer with OTP (email verification)
 exports.registerCustomerWithOtp = async (req, res) => {
     const { name, email, phone, password } = req.body;
 
@@ -106,7 +97,6 @@ exports.registerCustomerWithOtp = async (req, res) => {
             console.error('Error sending OTP email (continuing anyway):', emailErr.message);
         }
 
-        // In dev/demo we assume OTP was generated; user can still proceed to verification.
         res.status(200).json({ msg: 'OTP sent to your email. Please verify to complete signup.' });
 
     } catch (err) {
@@ -115,7 +105,6 @@ exports.registerCustomerWithOtp = async (req, res) => {
     }
 };
 
-// Verify Customer OTP (via email)
 exports.verifyCustomerOtp = async (req, res) => {
     const { email, otp } = req.body;
     try {
@@ -151,7 +140,6 @@ exports.verifyCustomerOtp = async (req, res) => {
 };
 
 
-// Register Restaurant Owner
 exports.registerOwner = async (req, res) => {
     const { name, email, password, restaurantName } = req.body;
     try {
@@ -177,7 +165,6 @@ exports.registerOwner = async (req, res) => {
     }
 };
 
-// Register Delivery Partner
 exports.registerPartner = async (req, res) => {
     const { name, email, password } = req.body;
     try {
@@ -191,7 +178,7 @@ exports.registerPartner = async (req, res) => {
             email,
             password,
             role: 'deliveryPartner',
-            isAvailable: true // Default partners to available
+            isAvailable: true 
         });
 
         const salt = await bcrypt.genSalt(10);
@@ -210,11 +197,7 @@ exports.registerPartner = async (req, res) => {
 };
 
 
-// ===================================
-// 2. LOGIN FUNCTION
-// ===================================
 
-// Login User (Used by all roles)
 exports.loginUser = async (req, res) => {
     const { email, password } = req.body;
     try {
@@ -233,7 +216,6 @@ exports.loginUser = async (req, res) => {
         const payload = { userId: user.id, role: user.role };
         const token = generateToken(payload); 
         
-        // Return token and basic user info (including role)
         res.json({ 
             token, 
             user: { 

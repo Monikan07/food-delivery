@@ -36,6 +36,7 @@ app.use('/api/customer-orders', require('./routes/customerOrderRoutes'));
 app.use('/api/delivery', require('./routes/deliveryRoutes')); 
 app.use('/api/reviews', require('./routes/reviewRoutes'));
 app.use('/api/user', require('./routes/userRoutes'));
+app.use('/api/dashboard', require('./routes/dashboardRoutes'));
 
 const PORT = process.env.PORT || 7000;
 

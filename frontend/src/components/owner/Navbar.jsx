@@ -41,6 +41,17 @@ const Navbar = ({ onLogout }) => {
           <span className="text-xl"></span>
           <span className="font-medium">Home</span>
         </Link>
+        <Link 
+          to="/owner/dashboard" 
+          className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition ${
+            isActive('/owner/dashboard') 
+              ? 'bg-yellow-400 text-gray-800' 
+              : 'text-gray-700 hover:text-yellow-400'
+          }`}
+        >
+          <span className="text-xl"></span>
+          <span className="font-medium">Dashboard</span>
+        </Link>
         {/* <Link 
           to="/profile" 
           className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition ${

@@ -1,6 +1,5 @@
 const CustomerOrder = require('../models/CustomerOrder');
 
-// Create a new customer order from checkout/payment
 exports.createCustomerOrder = async (req, res) => {
   try {
     const { items, total, paymentMethod, paymentStatus, address, customerName, customerPhone } = req.body || {};
@@ -35,7 +34,6 @@ exports.createCustomerOrder = async (req, res) => {
   }
 };
 
-// Simple list endpoint for debugging/owner view if needed
 exports.getAllCustomerOrders = async (req, res) => {
   try {
     const orders = await CustomerOrder.find().sort({ createdAt: -1 });
@@ -46,7 +44,6 @@ exports.getAllCustomerOrders = async (req, res) => {
   }
 };
 
-// Update status of a customer order (for restaurant workflow)
 exports.updateCustomerOrderStatus = async (req, res) => {
   try {
     const { id } = req.params;

@@ -8,6 +8,7 @@ import OwnerUpdateFood from "./pages/owner/UpdateFood";
 import OwnerNavbar from "./components/owner/Navbar";
 import OwnerAddFood from "./pages/owner/AddFood";
 import OwnerReviews from "./pages/owner/Reviews";
+import OwnerDashboard from "./pages/owner/Dashboard";
 import SignIn from "./components/owner/Signinpage";
 import CustomerLogin from "./pages/customer/CustomerLogin";
 import CustomerHome from "./pages/customer/Home";
@@ -89,6 +90,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <OwnerHome />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/owner/dashboard"
+            element={
+              <ProtectedRoute>
+                <OwnerDashboard />
               </ProtectedRoute>
             }
           />
